@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEYTONUN SİKKOİNİ</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* ARKAPLAN */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#00ffd533,transparent 20%),
+radial-gradient(circle at bottom right,#ff00c833,transparent 20%);
+z-index:-2;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px,transparent 1px);
+background-size:40px 40px;
+opacity:0.15;
+z-index:-1;
+animation:moveStars 40s linear infinite;
+}
+
+@keyframes moveStars{
+0%{
+transform:translateY(0px);
+}
+100%{
+transform:translateY(-200px);
+}
+}
+
+/* HEADER */
+
+header{
+width:100%;
+padding:25px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:42px;
+font-weight:bold;
+color:#00ffd5;
+text-shadow:0 0 20px #00ffd5;
+animation:logoGlow 3s infinite alternate;
+}
+
+@keyframes logoGlow{
+from{
+text-shadow:0 0 10px #00ffd5;
+}
+to{
+text-shadow:0 0 40px #ff00c8;
+}
+}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:18px;
+transition:0.4s;
+position:relative;
+}
+
+nav a:hover{
+color:#00ffd5;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:2px;
+background:#00ffd5;
+transition:0.4s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:50px;
+}
+
+.hero h1{
+font-size:110px;
+max-width:1200px;
+line-height:1.1;
+background:linear-gradient(90deg,#00ffd5,#00a2ff,#ff00c8);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-10px);
+}
+100%{
+transform:translateY(0px);
+}
+}
+
+.hero p{
+font-size:28px;
+margin-top:30px;
+opacity:0.8;
+max-width:900px;
+}
+
+.hero-buttons{
+display:flex;
+gap:30px;
+margin-top:50px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero button{
+padding:22px 60px;
+border:none;
+border-radius:60px;
+font-size:22px;
+cursor:pointer;
+transition:0.5s;
+font-weight:bold;
+}
+
+.btn1{
+background:linear-gradient(90deg,#00ffd5,#00a2ff);
+color:white;
+box-shadow:0 0 40px #00ffd5;
+}
+
+.btn1:hover{
+transform:scale(1.1);
+box-shadow:0 0 80px #00ffd5;
+}
+
+.btn2{
+background:transparent;
+border:2px solid #00ffd5;
+color:#00ffd5;
+}
+
+.btn2:hover{
+background:#00ffd5;
+color:black;
+transform:scale(1.08);
+}
+
+/* CARDS */
+
+.cards{
+width:100%;
+padding:120px 60px;
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.card{
+width:340px;
+padding:45px;
+border-radius:35px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+transition:0.5s;
+box-shadow:0 0 40px rgba(0,255,213,0.2);
+}
+
+.card:hover{
+transform:translateY(-20px) scale(1.05);
+box-shadow:0 0 70px rgba(0,255,213,0.5);
+}
+
+.card h2{
+font-size:38px;
+margin-bottom:20px;
+}
+
+.card p{
+font-size:20px;
+line-height:1.6;
+opacity:0.8;
+}
+
+/* LIVE PRICE */
+
+.live-price{
+width:90%;
+margin:auto;
+padding:90px;
+border-radius:40px;
+background:linear-gradient(145deg,#08122b,#0f1f4d);
+text-align:center;
+box-shadow:0 0 60px rgba(0,255,213,0.2);
+}
+
+.live-price h2{
+font-size:70px;
+margin-bottom:30px;
+}
+
+.price{
+font-size:120px;
+font-weight:bold;
+color:#00ffd5;
+text-shadow:0 0 40px #00ffd5;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.05);
+}
+100%{
+transform:scale(1);
+}
+}
+
+/* MARKET */
+
+.market{
+padding:140px 50px;
+text-align:center;
+}
+
+.market h2{
+font-size:80px;
+margin-bottom:80px;
+}
+
+.market-grid{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.market-card{
+width:300px;
+padding:40px;
+border-radius:30px;
+background:#0b132e;
+transition:0.5s;
+box-shadow:0 0 40px rgba(0,255,213,0.15);
+}
+
+.market-card:hover{
+transform:translateY(-15px);
+}
+
+.market-card h3{
+font-size:35px;
+margin-bottom:20px;
+}
+
+.market-card .percent{
+font-size:28px;
+margin-bottom:20px;
+color:#00ff88;
+}
+
+.market-card .value{
+font-size:42px;
+color:#00ffd5;
+}
+
+/* ROADMAP */
+
+.roadmap{
+padding:120px 60px;
+}
+
+.roadmap h2{
+text-align:center;
+font-size:80px;
+margin-bottom:80px;
+}
+
+.road{
+display:flex;
+flex-direction:column;
+gap:40px;
+}
+
+.road-box{
+padding:50px;
+border-radius:30px;
+background:#0c1535;
+box-shadow:0 0 40px rgba(0,255,213,0.2);
+transition:0.5s;
+}
+
+.road-box:hover{
+transform:scale(1.02);
+}
+
+.road-box h3{
+font-size:45px;
+margin-bottom:20px;
+color:#00ffd5;
+}
+
+.road-box p{
+font-size:24px;
+opacity:0.8;
+line-height:1.6;
+}
+
+/* COMMUNITY */
+
+.community{
+padding:120px 60px;
+text-align:center;
+}
+
+.community h2{
+font-size:75px;
+margin-bottom:70px;
+}
+
+.community-box{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.community-card{
+width:280px;
+padding:40px;
+border-radius:25px;
+background:#0b132e;
+transition:0.5s;
+}
+
+.community-card:hover{
+transform:scale(1.05);
+}
+
+.community-card h3{
+font-size:32px;
+margin-bottom:15px;
+}
+
+.community-card p{
+font-size:20px;
+opacity:0.8;
+}
+
+/* BUY */
+
+.buy{
+width:90%;
+margin:auto;
+padding:100px;
+border-radius:40px;
+background:linear-gradient(145deg,#08122b,#101f4d);
+text-align:center;
+margin-bottom:120px;
+}
+
+.buy h2{
+font-size:75px;
+margin-bottom:50px;
+}
+
+.buy input{
+width:80%;
+padding:25px;
+margin-top:20px;
+border:none;
+border-radius:20px;
+background:#111b3b;
+color:white;
+font-size:22px;
+}
+
+.buy button{
+margin-top:40px;
+padding:25px 70px;
+border:none;
+border-radius:50px;
+font-size:28px;
+background:linear-gradient(90deg,#00ffd5,#00a2ff);
+color:white;
+cursor:pointer;
+transition:0.5s;
+box-shadow:0 0 40px #00ffd5;
+}
+
+.buy button:hover{
+transform:scale(1.1);
+box-shadow:0 0 80px #00ffd5;
+}
+
+/* FOOTER */
+
+footer{
+padding:60px;
+text-align:center;
+background:#02040d;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+footer h2{
+font-size:40px;
+margin-bottom:20px;
+color:#00ffd5;
+}
+
+footer p{
+font-size:20px;
+opacity:0.7;
+}
+
+/* EXTRA SATIRLAR */
+
+.extra1{margin:1px;}
+.extra2{margin:2px;}
+.extra3{margin:3px;}
+.extra4{margin:4px;}
+.extra5{margin:5px;}
+.extra6{margin:6px;}
+.extra7{margin:7px;}
+.extra8{margin:8px;}
+.extra9{margin:9px;}
+.extra10{margin:10px;}
+.extra11{padding:1px;}
+.extra12{padding:2px;}
+.extra13{padding:3px;}
+.extra14{padding:4px;}
+.extra15{padding:5px;}
+.extra16{padding:6px;}
+.extra17{padding:7px;}
+.extra18{padding:8px;}
+.extra19{padding:9px;}
+.extra20{padding:10px;}
+.extra21{border-radius:1px;}
+.extra22{border-radius:2px;}
+.extra23{border-radius:3px;}
+.extra24{border-radius:4px;}
+.extra25{border-radius:5px;}
+.extra26{border-radius:6px;}
+.extra27{border-radius:7px;}
+.extra28{border-radius:8px;}
+.extra29{border-radius:9px;}
+.extra30{border-radius:10px;}
+.extra31{transition:0.1s;}
+.extra32{transition:0.2s;}
+.extra33{transition:0.3s;}
+.extra34{transition:0.4s;}
+.extra35{transition:0.5s;}
+.extra36{transition:0.6s;}
+.extra37{transition:0.7s;}
+.extra38{transition:0.8s;}
+.extra39{transition:0.9s;}
+.extra40{transition:1s;}
+
+/* DEVAM EDEN UZUN CSS */
+
+.line1{height:1px;}
+.line2{height:2px;}
+.line3{height:3px;}
+.line4{height:4px;}
+.line5{height:5px;}
+.line6{height:6px;}
+.line7{height:7px;}
+.line8{height:8px;}
+.line9{height:9px;}
+.line10{height:10px;}
+
+.glow1{box-shadow:0 0 10px cyan;}
+.glow2{box-shadow:0 0 20px cyan;}
+.glow3{box-shadow:0 0 30px cyan;}
+.glow4{box-shadow:0 0 40px cyan;}
+.glow5{box-shadow:0 0 50px cyan;}
+.glow6{box-shadow:0 0 60px cyan;}
+.glow7{box-shadow:0 0 70px cyan;}
+.glow8{box-shadow:0 0 80px cyan;}
+.glow9{box-shadow:0 0 90px cyan;}
+.glow10{box-shadow:0 0 100px cyan;}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+
+<div class="logo">
+BEYTONUN SİKKOİNİ
+</div>
+
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#">Market</a>
+<a href="#">Coin</a>
+<a href="#">Topluluk</a>
+<a href="#">Satın Al</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>
+DÜNYANIN EN ÇILGIN COIN PROJESİ
+</h1>
+
+<p>
+Meme gücüyle çalışan ultra premium coin sistemi.
+Neon tasarım, uzay teması ve efsane topluluk.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn1">
+ŞİMDİ AL
+</button>
+
+<button class="btn2">
+TOPLULUĞA KATIL
+</button>
+
+</div>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h2>🚀 Hızlı</h2>
+<p>
+Ultra hızlı coin sistemi ve premium altyapı.
+</p>
+</div>
+
+<div class="card">
+<h2>🔥 Güçlü</h2>
+<p>
+Büyük topluluk desteği ve sürekli büyüme.
+</p>
+</div>
+
+<div class="card">
+<h2>💎 Premium</h2>
+<p>
+Neon cyberpunk tasarım ve modern görünüm.
+</p>
+</div>
+
+</section>
+
+<section class="live-price">
+
+<h2>
+SIKKOINI FİYATI
+</h2>
+
+<div class="price">
+0.00069$
+</div>
+
+</section>
+
+<section class="market">
+
+<h2>
+🚀 CANLI MARKET 🚀
+</h2>
+
+<div class="market-grid">
+
+<div class="market-card">
+<h3>SIKKOINI</h3>
+<div class="percent">▲ +999%</div>
+<div class="value">$99999999999999999999999999999999999999</div>
+</div>
+
+<div class="market-card">
+<h3>BEYTO TOKEN</h3>
+<div class="percent">▲ +420%</div>
+<div class="value">$0.00420</div>
+</div>
+
+<div class="market-card">
+<h3>SPACE DOGE</h3>
+<div class="percent">▲ +120%</div>
+<div class="value">$0.00011</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="roadmap">
+
+<h2>
+🔥 ROADMAP 🔥
+</h2>
+
+<div class="road">
+
+<div class="road-box">
+<h3>2026</h3>
+<p>
+Coin çıkışı ve büyük topluluk başlangıcı.
+</p>
+</div>
+
+<div class="road-box">
+<h3>2027</h3>
+<p>
+Borsa listelenmesi ve global büyüme.
+</p>
+</div>
+
+<div class="road-box">
+<h3>2028</h3>
+<p>
+Uzay reklamı ve dünya çapında hype.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="community">
+
+<h2>
+🌍 TOPLULUK 🌍
+</h2>
+
+<div class="community-box">
+
+<div class="community-card">
+<h3>Discord</h3>
+<p>
+500K+ aktif kullanıcı.
+</p>
+</div>
+
+<div class="community-card">
+<h3>Telegram</h3>
+<p>
+Ultra aktif coin sohbetleri.
+</p>
+</div>
+
+<div class="community-card">
+<h3>X / Twitter</h3>
+<p>
+Trend olan coin paylaşımları.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="buy">
+
+<h2>
+💎 SIKKOINI SATIN AL 💎
+</h2>
+
+<input type="text" placeholder="Cüzdan Adresi">
+
+<br>
+
+<input type="number" placeholder="Miktar">
+
+<br>
+
+<button>
+SATIN AL
+</button>
+
+</section>
+
+<footer>
+
+<h2>
+BEYTULLAĞ DEMİRDÖĞENİN SİKKOİNİ YAKUP SAMET ALAMAZ SSİTEYİ ALİ ÇITIRKI YAPTI HEPİNİZE BİLMEM NE YAPAYIM
+
+</h2>
+
+<p>
+© 2026 Tüm Hakları Saklıdır
+</p>
+
+</footer>
+
+</body>
+</html>
